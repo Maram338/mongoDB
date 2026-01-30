@@ -1,0 +1,137 @@
+q1:
+db.createCollection("books",{
+    validator:{
+        $jsonSchema:{
+            bsonType:"object",
+            required: ["title"],
+            properties:{
+                title:{
+                    bsonType:"string",
+                    minLength:1
+                }
+            }
+        }
+    }
+})
+
+q2:
+db.authors.insertOne({
+    name:"auth1",
+    nationality:"german"
+})
+
+q3:
+db.createCollection("logs",{
+    capped:true,
+    size:1048576
+})
+
+q4:
+db.books.createIndex({title:1})
+
+q5:
+db.books.insertOne({
+    "title":"B1",
+    "author":"auth2",
+    "year":2008,
+    "genres":["fantasy","science fiction"]
+})
+
+q6:
+db.books.insertMany([
+    {
+    "title":"future",
+    "author":"auth2",
+    "year":2008,
+    "genres":["fantasy","scienc fiction"]
+},
+{
+    "title":"Brave New World",
+    "author":"auth3",
+    "year":2008,
+    "genres":["horror","crimes"]
+},
+{
+    "title":"B5",
+    "author":"auth5",
+    "year":2010,
+    "genres":["fantasy","horror"]
+}
+])
+
+q7:
+db.logs.insertOne({
+    "book_id":"787cec15ef482b80c07d2t50",
+    "action":"borrowed"
+})
+
+q8:
+db.books.updtadeOne({
+    "title":"future",
+    "year":2022
+})
+
+q9:
+db.books.findOne({title:"Brave New World"})
+
+q10:
+db.books.find({
+    year:{
+        gte:1990,
+        lte:2010
+    }
+})
+
+q11:
+db.books.find({
+    genres:"science fiction"
+})
+
+q12:
+db.books.find().sort({year:-1}).skip(2).limit(3)
+
+q13:
+db.books.find({year:{$type:"int"}})
+
+q14:
+db.books.find({
+    genres:{$nin: ["horror", "science fiction"]}
+})
+
+q15:
+db.books.deleteMany({
+    year: {$lt:2000}
+})
+
+q16:
+db.books.aggregate([
+    {$match:{year:{$gt:2000}}},
+    {$sort: {year:-1}}
+])
+
+q17:
+db.books.aggregate([
+    {$match: {year:{$gt:2000}}},
+    { $project:{
+                 _id:0,
+                title:1,
+                author:1,
+                year:1
+         }
+    }
+])
+
+q18:
+db.books.aggregate([
+    {$unwind:"$genres"}
+])
+
+q19:
+db.books.aggregate([
+    { $lookup: {
+                from:"logs",
+                localField:"_id",
+                foreignField:"book_id",
+                as: "bookLogs"
+            }}
+])

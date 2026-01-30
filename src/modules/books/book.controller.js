@@ -1,0 +1,20 @@
+import {Router} from 'express'
+import * as BS from "./book.service.js"
+const bookRouter = Router()
+bookRouter.post("/", BS.createBook)
+bookRouter.post("/index", BS.createBookIndex)
+bookRouter.post("/books", BS.addBook)
+bookRouter.post ("/batch", BS.addManyBooks)
+bookRouter.patch("/future", BS.updateBook)
+bookRouter.get("/title", BS.findBook)
+bookRouter.get("/year", BS.getBookYear)
+bookRouter.get("/genre", BS.getBookGenre)
+bookRouter.get("/skip-limit",BS.skipBooks)
+bookRouter.get("/year-integer", BS.findYearType)
+bookRouter.get("/exclude-genres", BS.excludeGenre)
+bookRouter.delete("/before-year", BS.deleteBooks)
+bookRouter.get("/aggregate1", BS.aggregateBooks)
+bookRouter.get("/aggregate2", BS.bookProjection)
+bookRouter.get("/aggregate3", BS.unwindGenres)
+bookRouter.get("/aggregate4", BS.joinLogs)
+export default bookRouter
